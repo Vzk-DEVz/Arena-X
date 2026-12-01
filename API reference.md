@@ -31,7 +31,7 @@ Inconsistências encontradas no levantamento mecânico:
 
 Não há nada no client side. São duas chaves, com papéis diferentes:
 
-1. **Publishable key do Supabase**: gerada pelo Supabase para o projeto (painel → *Project Settings → API Keys*) e colada no código. Vai fixa no bundle e não é buscada em lugar nenhum durante o uso. O cliente é criado em [profileApi.js:104](../src/lib/api/profileApi.js#L104) com `persistSession: false` e um `fetch` próprio (`m7`, [profileApi.js:85](../src/lib/api/profileApi.js#L85)) que só detecta HTTP 429 para mostrar o aviso de rate limit. Toda requisição chega ao banco com o papel público.
+1. **Publishable key do Supabase**: gerada pelo Supabase para o projeto  e colada no código. Vai fixa no bundle e não é buscada em lugar nenhum durante o uso. O cliente é criado em [profileApi.js:104](../src/lib/api/profileApi.js#L104) com `persistSession: false` e um `fetch` próprio (`m7`, [profileApi.js:85](../src/lib/api/profileApi.js#L85)) que só detecta HTTP 429 para mostrar o aviso de rate limit. Toda requisição chega ao banco com o papel público.
 2. **Chave da licença**: a identidade do usuário. Quem a cria é o backend (venda ou painel); o app só a recebe.
    - A pessoa digita a chave em [LoginScreen.jsx](../src/components/license/LoginScreen.jsx), e o app chama `validate_license(p_key, p_hwid, p_ip)`, com HWID e IP vindos do main por `arenaAPI.hwid()` e `arenaAPI.ip()` ([licenseGate.js:46](../src/lib/api/licenseGate.js#L46)).
    - A chave fica em memória no store. Em disco só vai a `lastLicenseKey` ([arenaStore.js:367](../src/store/arenaStore.js#L367)), usada para preencher o campo no próximo boot. Não há login automático.
