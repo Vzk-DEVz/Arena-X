@@ -4,7 +4,7 @@
 >
 > ## Os jogos que o app baixa vêm de fontes de terceiros, não oficiais, e nada é verificado antes de executar.
 >
-> - 🔴 **Origem:** os jogos de PC são repacks da **SteamRIP**. O próprio código diz: *"é de onde vêm os nossos links"*. Os arquivos ficam em servidores públicos de upload (gofile, buzzheavier, pixeldrain, mediafire…), e as ROMs vêm de sites de ROM.
+> - 🔴 **Origem:** os jogos de PC são repacks da **SteamRIP**. No propio código está: *"é de onde vêm os nossos links" em megadb.js*. Os arquivos ficam em servidores públicos de upload (gofile, buzzheavier, pixeldrain, mediafire…), e as ROMs vêm de sites de ROM.
 > - 🔴 **Sem verificação:** nenhum hash nem assinatura. O `.exe` baixado é extraído e executado como veio.
 > - 🔴 **Já aconteceu:** o código registra uma detecção real, **`Trojan:Win32/Suschil!rfn`**, num download de 30/08/2026.
 > - 🔴 **O app desliga a proteção:** quando o antivírus apaga um arquivo, o app pede para **adicionar as pastas do Arena às exclusões do Windows Defender**. Depois disso, nada baixado ali é examinado.
