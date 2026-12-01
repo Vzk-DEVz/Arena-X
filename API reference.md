@@ -29,7 +29,7 @@ Inconsistências encontradas no levantamento mecânico:
 
 ## Como o app se autentica
 
-Não há login do Supabase Auth nem segredo no cliente. São duas chaves, com papéis diferentes:
+Não há nada no client side. São duas chaves, com papéis diferentes:
 
 1. **Publishable key do Supabase**: gerada pelo Supabase para o projeto (painel → *Project Settings → API Keys*) e colada no código. Vai fixa no bundle e não é buscada em lugar nenhum durante o uso. O cliente é criado em [profileApi.js:104](../src/lib/api/profileApi.js#L104) com `persistSession: false` e um `fetch` próprio (`m7`, [profileApi.js:85](../src/lib/api/profileApi.js#L85)) que só detecta HTTP 429 para mostrar o aviso de rate limit. Toda requisição chega ao banco com o papel público.
 2. **Chave da licença**: a identidade do usuário. Quem a cria é o backend (venda ou painel); o app só a recebe.
